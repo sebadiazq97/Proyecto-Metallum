@@ -1,5 +1,5 @@
-package cl.duoc.metallum.model;
-
+package cl.douc.metallum.model;
+import java.lang.reflect.Constructor;
 /**
  *Clase base abstracta para toda la maquinaria minera gestionada en Metallum.
  */

@@ -33,6 +33,7 @@ public class Perforadora extends MaquinariaMinera {
         setDiametroPulgadas(diametroPulgadas);
         setSistemaPerforacion(sistemaPerforacion);
     }
+
     public int getDiametroPulgadas() {
         return diametroPulgadas;
     }
@@ -47,16 +48,18 @@ public class Perforadora extends MaquinariaMinera {
     public String getSistemaPerforacion() {
         return sistemaPerforacion;
     }
-    public void setSistemaPerforacion(String sistemaPerforacion){
-        if (sistemaPerforacion == null || sistemaPerforacion.isBlank()){
-            throw new IllegalAccessException("El sitema de perforación es  obligatorio.")
+
+    public void setSistemaPerforacion(String sistemaPerforacion) {
+        if (sistemaPerforacion == null || sistemaPerforacion.isBlank()) {
+            throw new IllegalArgumentException("El sistema de perforación es obligatorio.");
         }
         String limpio = sistemaPerforacion.trim();
-        if (!limpio.equals(SISTEMA_ROTATIVA) && !limpio.equals(SISTEMA_ROTOPERCUSION)){
-            throw new IllegalArgumentException(("Sistema no válido. debe ser Rotativa o Rotopercursión.")
+        if (!limpio.equals(SISTEMA_ROTATIVA) && !limpio.equals(SISTEMA_ROTOPERCUSION)) {
+            throw new IllegalArgumentException("Sistema no válido. Debe ser Rotativa o Rotopercusión.");
         }
         this.sistemaPerforacion = limpio;
-        }
+    }
+
     @Override
     public String getTipo() {
         return TIPO;
