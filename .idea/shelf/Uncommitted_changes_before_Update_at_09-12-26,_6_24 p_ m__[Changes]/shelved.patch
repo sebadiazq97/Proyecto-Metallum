@@ -1,0 +1,161 @@
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>cl.douc.metallum</groupId>\n    <artifactId>metallum</artifactId>\n    <version>1.0</version>\n    <name>Metallum</name>\n\n    <properties>\n        <maven.compiler.release>21</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <javafx.version>21.0.5</javafx.version>\n    </properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.openjfx</groupId>\n            <artifactId>javafx-controls</artifactId>\n            <version>${javafx.version}</version>\n        </dependency>\n        <dependency>\n            <groupId>org.openjfx</groupId>\n            <artifactId>javafx-fxml</artifactId>\n            <version>${javafx.version}</version>\n        </dependency>\n        <dependency>\n            <groupId>com.mysql</groupId>\n            <artifactId>mysql-connector-j</artifactId>\n            <version>8.4.0</version>\n        </dependency>\n    </dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <version>3.13.0</version>\n            </plugin>\n            <plugin>\n                <groupId>org.openjfx</groupId>\n                <artifactId>javafx-maven-plugin</artifactId>\n                <version>0.0.8</version>\n                <configuration>\n                    <mainClass>cl.douc.metallum.App</mainClass>\n                </configuration>\n            </plugin>\n        </plugins>\n    </build>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml	(revision 59677a2124b99e5f2329aa1e01011bd25c00a62a)
++++ b/pom.xml	(date 1796851228392)
+@@ -4,7 +4,7 @@
+          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+     <modelVersion>4.0.0</modelVersion>
+ 
+-    <groupId>cl.douc.metallum</groupId>
++    <groupId>cl.duoc</groupId>
+     <artifactId>metallum</artifactId>
+     <version>1.0</version>
+     <name>Metallum</name>
+@@ -45,7 +45,7 @@
+                 <artifactId>javafx-maven-plugin</artifactId>
+                 <version>0.0.8</version>
+                 <configuration>
+-                    <mainClass>cl.douc.metallum.App</mainClass>
++                    <mainClass>cl.duoc.metallum.App</mainClass>
+                 </configuration>
+             </plugin>
+         </plugins>
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"dbc6fb15-98b6-4ea1-be83-276d47d62013\" name=\"Changes\" comment=\"reformulacion\">\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/CamionExtraccion.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/CamionExtraccion.java\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/EmpresaMinera.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/EmpresaMinera.java\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"Class\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"PUSH_AUTO_UPDATE\" value=\"true\" />\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitHubPullRequestSearchHistory\">{\n  &quot;lastFilter&quot;: {}\n}</component>\n  <component name=\"GithubPullRequestsUISettings\">{\n  &quot;selectedUrlAndAccountId&quot;: {\n    &quot;url&quot;: &quot;https://github.com/sebadiazq97/Proyecto-Metallum.git&quot;,\n    &quot;accountId&quot;: &quot;4d906286-73fe-4f74-881c-e6dd7dd0366a&quot;\n  }\n}</component>\n  <component name=\"MavenImportPreferences\">\n    <option name=\"generalSettings\">\n      <MavenGeneralSettings>\n        <option name=\"mavenHomeTypeForPersistence\" value=\"WRAPPER\" />\n      </MavenGeneralSettings>\n    </option>\n  </component>\n  <component name=\"McpProjectServerCommands\">\n    <commands />\n    <urls />\n  </component>\n  <component name=\"NextEditCompletionFeaturesState\">\n    <decayedCancelled>\n      <entry key=\"MS100\" value=\"1.000000100939907\" />\n      <entry key=\"MS500\" value=\"1.039885698555752\" />\n      <entry key=\"S2\" value=\"1.476104799337054\" />\n      <entry key=\"S5\" value=\"2.1022031559386463\" />\n      <entry key=\"S10\" value=\"2.8639715203629765\" />\n      <entry key=\"S30\" value=\"4.032449600290066\" />\n      <entry key=\"S60\" value=\"4.604310908637379\" />\n      <entry key=\"M2\" value=\"5.196299472846205\" />\n      <entry key=\"M5\" value=\"7.030633985642598\" />\n      <entry key=\"M10\" value=\"13.165782226164096\" />\n      <entry key=\"M15\" value=\"20.8724440913681\" />\n      <entry key=\"M30\" value=\"43.563344454622666\" />\n      <entry key=\"H1\" value=\"76.06987034845345\" />\n      <entry key=\"H2\" value=\"107.41464043128987\" />\n      <entry key=\"H4\" value=\"129.92366684054463\" />\n      <entry key=\"D1\" value=\"153.6142270181139\" />\n      <entry key=\"W1\" value=\"158.21612935231298\" />\n    </decayedCancelled>\n    <decayedSelected>\n      <entry key=\"MS100\" value=\"0.0\" />\n      <entry key=\"MS500\" value=\"0.0\" />\n      <entry key=\"S2\" value=\"9.390798770903323E-208\" />\n      <entry key=\"S5\" value=\"1.837707748948885E-83\" />\n      <entry key=\"S10\" value=\"5.657953590995203E-42\" />\n      <entry key=\"S30\" value=\"2.8375080162706166E-14\" />\n      <entry key=\"S60\" value=\"2.670123196895484E-7\" />\n      <entry key=\"M2\" value=\"0.0010559839927128014\" />\n      <entry key=\"M5\" value=\"0.23713446032403196\" />\n      <entry key=\"M10\" value=\"1.7665899396067029\" />\n      <entry key=\"M15\" value=\"3.6514882469654344\" />\n      <entry key=\"M30\" value=\"8.347829368702218\" />\n      <entry key=\"H1\" value=\"13.878306818388506\" />\n      <entry key=\"H2\" value=\"18.659377361563674\" />\n      <entry key=\"H4\" value=\"21.920854723625755\" />\n      <entry key=\"D1\" value=\"25.253549870753538\" />\n      <entry key=\"W1\" value=\"25.89158642470062\" />\n    </decayedSelected>\n    <decayedShown>\n      <entry key=\"MS100\" value=\"0.6372803566920745\" />\n      <entry key=\"MS500\" value=\"0.9474643624956629\" />\n      <entry key=\"S2\" value=\"1.4348909205060068\" />\n      <entry key=\"S5\" value=\"2.0792953250437485\" />\n      <entry key=\"S10\" value=\"2.849773827077005\" />\n      <entry key=\"S30\" value=\"4.026449860232911\" />\n      <entry key=\"S60\" value=\"4.601061538809385\" />\n      <entry key=\"M2\" value=\"5.195607691649182\" />\n      <entry key=\"M5\" value=\"7.262471154251319\" />\n      <entry key=\"M10\" value=\"14.91344673138379\" />\n      <entry key=\"M15\" value=\"24.49732330102186\" />\n      <entry key=\"M30\" value=\"51.88000746651318\" />\n      <entry key=\"H1\" value=\"89.92197884894249\" />\n      <entry key=\"H2\" value=\"126.05632625804711\" />\n      <entry key=\"H4\" value=\"151.83411032120873\" />\n      <entry key=\"D1\" value=\"178.86577525094023\" />\n      <entry key=\"W1\" value=\"184.10742254503705\" />\n    </decayedShown>\n  </component>\n  <component name=\"ProblemsViewState\">\n    <option name=\"selectedTabId\" value=\"CurrentFile\" />\n  </component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 1,\n  &quot;fromUser&quot;: false\n}</component>\n  <component name=\"ProjectId\" id=\"3N8pCKUW0EVMBBhaFzHh1wjPceZ\" />\n  <component name=\"ProjectLevelVcsManager\">\n    <ConfirmationsSetting value=\"2\" id=\"Add\" />\n  </component>\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\"><![CDATA[{\n  \"keyToString\": {\n    \"Application.App.executor\": \"Run\",\n    \"Application.Launcher.executor\": \"Run\",\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\n    \"RunOnceActivity.MCP Project settings loaded\": \"true\",\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\n    \"RunOnceActivity.git.unshallow\": \"true\",\n    \"RunOnceActivity.typescript.service.memoryLimit.init\": \"true\",\n    \"SHARE_PROJECT_CONFIGURATION_FILES\": \"true\",\n    \"codeWithMe.voiceChat.enabledByDefault\": \"false\",\n    \"com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1\": \"true\",\n    \"git-widget-placeholder\": \"main\",\n    \"junie.onboarding.icon.badge.shown\": \"true\",\n    \"kotlin-language-version-configured\": \"true\",\n    \"last_opened_file_path\": \"/home/sebastian/Escritorio/Proyecto-Metallum/src/main/java/cl/metallum\",\n    \"node.js.detected.package.eslint\": \"true\",\n    \"node.js.detected.package.jshint\": \"true\",\n    \"node.js.detected.package.tslint\": \"true\",\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\n    \"node.js.selected.package.jshint\": \"\",\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\n    \"nodejs_package_manager_path\": \"npm\",\n    \"project.structure.last.edited\": \"Global Libraries\",\n    \"project.structure.proportion\": \"0.0\",\n    \"project.structure.side.proportion\": \"0.2\",\n    \"settings.editor.selected.configurable\": \"MavenSettings\",\n    \"to.speed.mode.migration.done\": \"true\"\n  }\n}]]></component>\n  <component name=\"RecentsManager\">\n    <key name=\"CopyFile.RECENT_KEYS\">\n      <recent name=\"$PROJECT_DIR$/src/main/java/cl/metallum\" />\n    </key>\n  </component>\n  <component name=\"RunManager\" selected=\"Application.App\">\n    <configuration name=\"App\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\n      <option name=\"MAIN_CLASS_NAME\" value=\"cl.duoc.metallum.App\" />\n      <module name=\"metallum\" />\n      <extension name=\"coverage\">\n        <pattern>\n          <option name=\"PATTERN\" value=\"cl.duoc.metallum.*\" />\n          <option name=\"ENABLED\" value=\"true\" />\n        </pattern>\n      </extension>\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration name=\"Launcher\" type=\"Application\" factoryName=\"Application\" temporary=\"true\" nameIsGenerated=\"true\">\n      <option name=\"MAIN_CLASS_NAME\" value=\"Aplisasion.Launcher\" />\n      <module name=\"metallum\" />\n      <extension name=\"coverage\">\n        <pattern>\n          <option name=\"PATTERN\" value=\"Aplisasion.*\" />\n          <option name=\"ENABLED\" value=\"true\" />\n        </pattern>\n      </extension>\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration default=\"true\" type=\"JetRunConfigurationType\">\n      <module name=\"Proyecto_Metallum\" />\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <configuration default=\"true\" type=\"KotlinStandaloneScriptRunConfigurationType\">\n      <module name=\"Proyecto_Metallum\" />\n      <option name=\"filePath\" />\n      <method v=\"2\" />\n    </configuration>\n    <recent_temporary>\n      <list>\n        <item itemvalue=\"Application.App\" />\n        <item itemvalue=\"Application.Launcher\" />\n      </list>\n    </recent_temporary>\n  </component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63\" />\n        <option value=\"bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"dbc6fb15-98b6-4ea1-be83-276d47d62013\" name=\"Changes\" comment=\"\" />\n      <created>1796638427071</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1796638427071</updated>\n    </task>\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"a\" />\n    <MESSAGE value=\"Script SQL\" />\n    <MESSAGE value=\"...\" />\n    <MESSAGE value=\"reformulacion\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"reformulacion\" />\n  </component>\n  <component name=\"XDebuggerManager\">\n    <breakpoint-manager>\n      <breakpoints>\n        <breakpoint enabled=\"true\" type=\"java-exception\">\n          <properties class=\"java.lang.IllegalAccessException\" package=\"java.lang\" />\n          <option name=\"timeStamp\" value=\"3\" />\n        </breakpoint>\n      </breakpoints>\n    </breakpoint-manager>\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 59677a2124b99e5f2329aa1e01011bd25c00a62a)
++++ b/.idea/workspace.xml	(date 1796851288913)
+@@ -5,10 +5,7 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
+-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/CamionExtraccion.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/CamionExtraccion.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/EmpresaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/EmpresaMinera.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -48,61 +45,61 @@
+   </component>
+   <component name="NextEditCompletionFeaturesState">
+     <decayedCancelled>
+-      <entry key="MS100" value="1.000000100939907" />
+-      <entry key="MS500" value="1.039885698555752" />
+-      <entry key="S2" value="1.476104799337054" />
+-      <entry key="S5" value="2.1022031559386463" />
+-      <entry key="S10" value="2.8639715203629765" />
+-      <entry key="S30" value="4.032449600290066" />
+-      <entry key="S60" value="4.604310908637379" />
+-      <entry key="M2" value="5.196299472846205" />
+-      <entry key="M5" value="7.030633985642598" />
+-      <entry key="M10" value="13.165782226164096" />
+-      <entry key="M15" value="20.8724440913681" />
+-      <entry key="M30" value="43.563344454622666" />
+-      <entry key="H1" value="76.06987034845345" />
+-      <entry key="H2" value="107.41464043128987" />
+-      <entry key="H4" value="129.92366684054463" />
+-      <entry key="D1" value="153.6142270181139" />
+-      <entry key="W1" value="158.21612935231298" />
++      <entry key="MS100" value="1.0" />
++      <entry key="MS500" value="1.0" />
++      <entry key="S2" value="1.0000206398949336" />
++      <entry key="S5" value="1.0240386901560035" />
++      <entry key="S10" value="1.3062575140654373" />
++      <entry key="S30" value="2.9139986805198994" />
++      <entry key="S60" value="4.172130056132787" />
++      <entry key="M2" value="5.313078314095129" />
++      <entry key="M5" value="7.525769920615102" />
++      <entry key="M10" value="13.684264846772573" />
++      <entry key="M15" value="21.36037296857234" />
++      <entry key="M30" value="44.025648563082925" />
++      <entry key="H1" value="76.59895316470374" />
++      <entry key="H2" value="108.08164440914037" />
++      <entry key="H4" value="130.7221224008706" />
++      <entry key="D1" value="154.57448557572803" />
++      <entry key="W1" value="159.210281275628" />
+     </decayedCancelled>
+     <decayedSelected>
+       <entry key="MS100" value="0.0" />
+       <entry key="MS500" value="0.0" />
+-      <entry key="S2" value="9.390798770903323E-208" />
+-      <entry key="S5" value="1.837707748948885E-83" />
+-      <entry key="S10" value="5.657953590995203E-42" />
+-      <entry key="S30" value="2.8375080162706166E-14" />
+-      <entry key="S60" value="2.670123196895484E-7" />
+-      <entry key="M2" value="0.0010559839927128014" />
+-      <entry key="M5" value="0.23713446032403196" />
+-      <entry key="M10" value="1.7665899396067029" />
+-      <entry key="M15" value="3.6514882469654344" />
+-      <entry key="M30" value="8.347829368702218" />
+-      <entry key="H1" value="13.878306818388506" />
+-      <entry key="H2" value="18.659377361563674" />
+-      <entry key="H4" value="21.920854723625755" />
+-      <entry key="D1" value="25.253549870753538" />
+-      <entry key="W1" value="25.89158642470062" />
++      <entry key="S2" value="1.3130849521044356E-212" />
++      <entry key="S5" value="2.1014185545994002E-85" />
++      <entry key="S10" value="6.050307376157825E-43" />
++      <entry key="S30" value="1.3468207014207764E-14" />
++      <entry key="S60" value="1.839575609579366E-7" />
++      <entry key="M2" value="8.764971462482862E-4" />
++      <entry key="M5" value="0.22010602905570306" />
++      <entry key="M10" value="1.7019797445141258" />
++      <entry key="M15" value="3.5619049821444078" />
++      <entry key="M30" value="8.24479335043917" />
++      <entry key="H1" value="13.792391946545127" />
++      <entry key="H2" value="18.60153144398448" />
++      <entry key="H4" value="21.886849938432373" />
++      <entry key="D1" value="25.24701654036671" />
++      <entry key="W1" value="25.890629404809367" />
+     </decayedSelected>
+     <decayedShown>
+-      <entry key="MS100" value="0.6372803566920745" />
+-      <entry key="MS500" value="0.9474643624956629" />
+-      <entry key="S2" value="1.4348909205060068" />
+-      <entry key="S5" value="2.0792953250437485" />
+-      <entry key="S10" value="2.849773827077005" />
+-      <entry key="S30" value="4.026449860232911" />
+-      <entry key="S60" value="4.601061538809385" />
+-      <entry key="M2" value="5.195607691649182" />
+-      <entry key="M5" value="7.262471154251319" />
+-      <entry key="M10" value="14.91344673138379" />
+-      <entry key="M15" value="24.49732330102186" />
+-      <entry key="M30" value="51.88000746651318" />
+-      <entry key="H1" value="89.92197884894249" />
+-      <entry key="H2" value="126.05632625804711" />
+-      <entry key="H4" value="151.83411032120873" />
+-      <entry key="D1" value="178.86577525094023" />
+-      <entry key="W1" value="184.10742254503705" />
++      <entry key="MS100" value="0.9726549474122855" />
++      <entry key="MS500" value="0.9944701686732144" />
++      <entry key="S2" value="0.9986347297156543" />
++      <entry key="S5" value="1.0232223751137746" />
++      <entry key="S10" value="1.3044620696420712" />
++      <entry key="S30" value="2.9110584937889015" />
++      <entry key="S60" value="4.169845201063387" />
++      <entry key="M2" value="5.312481011126126" />
++      <entry key="M5" value="7.740949810212832" />
++      <entry key="M10" value="15.368006703353275" />
++      <entry key="M15" value="24.89631864176804" />
++      <entry key="M30" value="52.23965869809849" />
++      <entry key="H1" value="90.36530820616383" />
++      <entry key="H2" value="126.66553877874655" />
++      <entry key="H4" value="152.59857705426924" />
++      <entry key="D1" value="179.81950096391992" />
++      <entry key="W1" value="185.10061745471512" />
+     </decayedShown>
+   </component>
+   <component name="ProblemsViewState">
