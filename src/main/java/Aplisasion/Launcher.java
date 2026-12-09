@@ -1,4 +1,4 @@
-package Aplicasion;
+package Aplisasion;
 
 import javafx.application.Application;
 

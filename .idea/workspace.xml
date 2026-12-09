@@ -166,11 +166,11 @@
       </method>
     </configuration>
     <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="Aplicasion.Launcher" />
+      <option name="MAIN_CLASS_NAME" value="Aplisasion.Launcher" />
       <module name="metallum" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="Aplicasion.*" />
+          <option name="PATTERN" value="Aplisasion.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
