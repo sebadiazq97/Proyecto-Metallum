@@ -5,11 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
-      <change afterPath="$PROJECT_DIR$/src/main/java/Aplicasion/Application.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/Aplicasion/Launcher.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/Perforadora.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/Perforadora.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -25,6 +21,7 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PUSH_AUTO_UPDATE" value="true" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -123,6 +120,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.App.executor": "Run",
     "Application.Launcher.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -225,5 +223,15 @@
     <MESSAGE value="..." />
     <MESSAGE value="reformulacion" />
     <option name="LAST_COMMIT_MESSAGE" value="reformulacion" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IllegalAccessException" package="java.lang" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
