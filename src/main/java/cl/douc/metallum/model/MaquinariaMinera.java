@@ -137,8 +137,38 @@ public abstract class MaquinariaMinera implements Inspeccionable {
             );
         }
         this.estado = limpio;
+    }public EmpresaMinera getEmpresa() {
+        return empresa;
+    }
+
+    public void setEmpresa(EmpresaMinera empresa) {
+        if (empresa == null) {
+            throw new IllegalArgumentException("Debe asociar una empresa minera válida.");
+        }
+        this.empresa = empresa;
+    }
+
+    public abstract String getTipo();
+
+    public abstract double calcularCostoMantencion();
+
+    /**
+     * Sobrecarga funcional que aplica un porcentaje de descuento (0% a 50%) al costo base calculado.
+     */
+    public double calcularCostoMantencion(double porcentajeDescuento) {
+        if (porcentajeDescuento < 0 || porcentajeDescuento > 50) {
+            throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 50.");
+        }
+        double costoBase = calcularCostoMantencion();
+        return costoBase - (costoBase * (porcentajeDescuento / 100.0));
+    }
+
+    @Override
+    public String toString() {
+        return codigoInterno + " - " + getTipo() + " (" + marca + " " + modelo + ")";
     }
 }
+
 
 
 
