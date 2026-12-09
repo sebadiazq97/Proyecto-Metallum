@@ -1,6 +1,5 @@
-package cl.douc.metallum.model;
+package cl.duoc.metallum.model;
 
-import java.util.Locale;
 import java.util.Objects;
 
 public class EmpresaMinera {
