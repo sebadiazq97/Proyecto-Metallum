@@ -1,5 +1,7 @@
 package cl.douc.metallum.model;
 
+import java.util.Locale;
+
 public class EmpresaMinera {
 
     public static final String FAENA_ESCONDIDA = "Escondida";
@@ -43,6 +45,65 @@ public class EmpresaMinera {
         this.telefono = telefono;
     }
 
+    public int getId() {
+        return id;
+    }
 
+    public void setId(int id) {
+        if(id < 0) {
+            throw new IllegalArgumentException("El identificador de la empresa no puede ser negativo");
+        }
 
+        this.id = id;
+    }
+
+    public String getRut() {
+        return rut;
+    }
+
+    public void setRut(String rut) {
+
+        if(rut == null) || rut.isBlank()){
+
+            throw  new IllegalArgumentException("El RUT de la empresa es obligatorio.");
+        }
+
+        String limpio = rut.trim().toUpperCase();
+        if (!limpio.matches("\\d{2}\\.\\d{3}\\.\\d{3}-[\\dK]")) {
+            throw new IllegalArgumentException("El RUT debe tener el formato XX.XXX.XXX-X.");
+        }
+
+        this.rut = limpio;
+    }
+
+    public String getRazonSocial() {
+        return razonSocial;
+    }
+
+    public void setRazonSocial(String razonSocial) {
+
+        if (razonSocial == null || razonSocial.isBlank()) {
+
+            throw new IllegalArgumentException("La razón social es obligatoria.");
+
+        }
+
+        this.razonSocial = razonSocial.trim();
+    }
+
+    public String getFaena() {
+        return faena;
+    }
+
+    public void setFaena(String faena) {
+        this.faena = faena;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
 }
