@@ -5,12 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
-      <change afterPath="$PROJECT_DIR$/src/main/java/Aplicasion/Application.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/Aplicasion/Launcher.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/Perforadora.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/Perforadora.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,6 +21,7 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PUSH_AUTO_UPDATE" value="true" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -49,61 +46,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000058612670562" />
-      <entry key="S5" value="1.0121744185107369" />
-      <entry key="S10" value="1.155898114480617" />
-      <entry key="S30" value="1.8541714347548095" />
-      <entry key="S60" value="2.3077023246665958" />
-      <entry key="M2" value="2.695390395678538" />
-      <entry key="M5" value="5.431223007237824" />
-      <entry key="M10" value="14.226151199927624" />
-      <entry key="M15" value="23.239762387160468" />
-      <entry key="M30" value="46.806000341297285" />
-      <entry key="H1" value="78.17752253960802" />
-      <entry key="H2" value="107.11158499617412" />
-      <entry key="H4" value="127.35443623789432" />
-      <entry key="D1" value="148.28727248713787" />
-      <entry key="W1" value="152.3150752315441" />
+      <entry key="MS100" value="1.000000100939907" />
+      <entry key="MS500" value="1.039885698555752" />
+      <entry key="S2" value="1.476104799337054" />
+      <entry key="S5" value="2.1022031559386463" />
+      <entry key="S10" value="2.8639715203629765" />
+      <entry key="S30" value="4.032449600290066" />
+      <entry key="S60" value="4.604310908637379" />
+      <entry key="M2" value="5.196299472846205" />
+      <entry key="M5" value="7.030633985642598" />
+      <entry key="M10" value="13.165782226164096" />
+      <entry key="M15" value="20.8724440913681" />
+      <entry key="M30" value="43.563344454622666" />
+      <entry key="H1" value="76.06987034845345" />
+      <entry key="H2" value="107.41464043128987" />
+      <entry key="H4" value="129.92366684054463" />
+      <entry key="D1" value="153.6142270181139" />
+      <entry key="W1" value="158.21612935231298" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.2495699951575147E-122" />
-      <entry key="S5" value="2.060153916126308E-49" />
-      <entry key="S10" value="5.990609234671018E-25" />
-      <entry key="S30" value="1.3423763765100855E-8" />
-      <entry key="S60" value="1.8365379270206676E-4" />
-      <entry key="M2" value="0.027694379290973438" />
-      <entry key="M5" value="0.8759683010476766" />
-      <entry key="M10" value="3.395334865221948" />
-      <entry key="M15" value="5.644617015210233" />
-      <entry key="M30" value="10.379008082327525" />
-      <entry key="H1" value="15.474892041485033" />
-      <entry key="H2" value="19.703470114668708" />
-      <entry key="H4" value="22.525802380155586" />
-      <entry key="D1" value="25.36838963729555" />
-      <entry key="W1" value="25.908373909692685" />
+      <entry key="S2" value="9.390798770903323E-208" />
+      <entry key="S5" value="1.837707748948885E-83" />
+      <entry key="S10" value="5.657953590995203E-42" />
+      <entry key="S30" value="2.8375080162706166E-14" />
+      <entry key="S60" value="2.670123196895484E-7" />
+      <entry key="M2" value="0.0010559839927128014" />
+      <entry key="M5" value="0.23713446032403196" />
+      <entry key="M10" value="1.7665899396067029" />
+      <entry key="M15" value="3.6514882469654344" />
+      <entry key="M30" value="8.347829368702218" />
+      <entry key="H1" value="13.878306818388506" />
+      <entry key="H2" value="18.659377361563674" />
+      <entry key="H4" value="21.920854723625755" />
+      <entry key="D1" value="25.253549870753538" />
+      <entry key="W1" value="25.89158642470062" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9526379980439373" />
-      <entry key="MS500" value="0.9903428719330246" />
-      <entry key="S2" value="0.9975827712217684" />
-      <entry key="S5" value="1.011190797075401" />
-      <entry key="S10" value="1.1553232946894534" />
-      <entry key="S30" value="1.8538432624986112" />
-      <entry key="S60" value="2.307665558291506" />
-      <entry key="M2" value="2.721867108611224" />
-      <entry key="M5" value="6.290216914041238" />
-      <entry key="M10" value="17.585794325768624" />
-      <entry key="M15" value="28.843613410273363" />
-      <entry key="M30" value="57.146407029167605" />
-      <entry key="H1" value="93.62326899636116" />
-      <entry key="H2" value="126.79640522279139" />
-      <entry key="H4" value="149.86955543245253" />
-      <entry key="D1" value="173.6536538902608" />
-      <entry key="W1" value="178.22315607579233" />
+      <entry key="MS100" value="0.6372803566920745" />
+      <entry key="MS500" value="0.9474643624956629" />
+      <entry key="S2" value="1.4348909205060068" />
+      <entry key="S5" value="2.0792953250437485" />
+      <entry key="S10" value="2.849773827077005" />
+      <entry key="S30" value="4.026449860232911" />
+      <entry key="S60" value="4.601061538809385" />
+      <entry key="M2" value="5.195607691649182" />
+      <entry key="M5" value="7.262471154251319" />
+      <entry key="M10" value="14.91344673138379" />
+      <entry key="M15" value="24.49732330102186" />
+      <entry key="M30" value="51.88000746651318" />
+      <entry key="H1" value="89.92197884894249" />
+      <entry key="H2" value="126.05632625804711" />
+      <entry key="H4" value="151.83411032120873" />
+      <entry key="D1" value="178.86577525094023" />
+      <entry key="W1" value="184.10742254503705" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -121,33 +118,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Launcher.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/sebastian/Escritorio/Proyecto-Metallum/src/main/java/cl/metallum",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "MavenSettings",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/sebastian/Escritorio/Proyecto-Metallum/src/main/java/cl/metallum&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/main/java/cl/metallum" />
@@ -168,11 +168,11 @@
       </method>
     </configuration>
     <configuration name="Launcher" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="Aplicasion.Launcher" />
+      <option name="MAIN_CLASS_NAME" value="Aplisasion.Launcher" />
       <module name="metallum" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="Aplicasion.*" />
+          <option name="PATTERN" value="Aplisasion.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -225,5 +225,15 @@
     <MESSAGE value="..." />
     <MESSAGE value="reformulacion" />
     <option name="LAST_COMMIT_MESSAGE" value="reformulacion" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IllegalAccessException" package="java.lang" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cl.douc.metallum</groupId>
+    <groupId>cl.duoc</groupId>
     <artifactId>metallum</artifactId>
     <version>1.0</version>
     <name>Metallum</name>
@@ -45,7 +45,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cl.douc.metallum.App</mainClass>
+                    <mainClass>cl.duoc.metallum.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>
