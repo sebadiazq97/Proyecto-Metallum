@@ -1,4 +1,4 @@
-package cl.duoc.metallum.model;
+package cl.douc.metallum.model;
 
 /**
  * Subtipo de maquinaria: Excavadora Hidráulica.
