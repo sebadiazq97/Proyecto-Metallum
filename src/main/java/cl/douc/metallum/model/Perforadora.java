@@ -1,4 +1,4 @@
-package cl.duoc.metallum.model;
+package cl.douc.metallum.model;
 
 /**
  * Subtipo de maquinaria: Perforadora minera.
@@ -53,7 +53,7 @@ public class Perforadora extends MaquinariaMinera {
         }
         String limpio = sistemaPerforacion.trim();
         if (!limpio.equals(SISTEMA_ROTATIVA) && !limpio.equals(SISTEMA_ROTOPERCUSION)){
-            throw new IllegalArgumentException(("Sistema no válido. debe ser Rotativa o Rotopercursión.");
+            throw new IllegalArgumentException(("Sistema no válido. debe ser Rotativa o Rotopercursión.")
         }
         this.sistemaPerforacion = limpio;
         }
@@ -84,6 +84,4 @@ public class Perforadora extends MaquinariaMinera {
     public boolean requiereMantencionUrgente() {
         return calcularHorasRestantesMantencion() <= UMBRAL_URGENCIA_HORAS;
     }
-}
-
 }

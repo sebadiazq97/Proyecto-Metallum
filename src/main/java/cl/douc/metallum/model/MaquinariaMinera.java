@@ -167,6 +167,10 @@ public abstract class MaquinariaMinera implements Inspeccionable {
     public String toString() {
         return codigoInterno + " - " + getTipo() + " (" + marca + " " + modelo + ")";
     }
+
+    public abstract int calcularHorasRestantesMantencion();
+
+    public abstract boolean requiereMantencionUrgente();
 }
 
 

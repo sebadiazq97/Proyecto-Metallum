@@ -1,4 +1,4 @@
-package cl.duoc.metallum.model;
+package cl.douc.metallum.model;
 
 /**
  * Subtipo de maquinaria: Excavadora Hidráulica.
@@ -89,4 +89,4 @@ public class ExcavadoraHidraulica extends MaquinariaMinera {
         return calcularHorasRestantesMantencion() <= UMBRAL_URGENCIA_HORAS;
     }
 }
-    }
+
