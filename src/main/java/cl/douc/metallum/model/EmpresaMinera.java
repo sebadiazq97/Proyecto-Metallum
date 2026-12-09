@@ -1,6 +1,7 @@
 package cl.douc.metallum.model;
 
 import java.util.Locale;
+import java.util.Objects;
 
 public class EmpresaMinera {
 
@@ -63,7 +64,7 @@ public class EmpresaMinera {
 
     public void setRut(String rut) {
 
-        if(rut == null) || rut.isBlank()){
+        if(rut == null || rut.isBlank()){
 
             throw  new IllegalArgumentException("El RUT de la empresa es obligatorio.");
         }
@@ -117,6 +118,30 @@ public class EmpresaMinera {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        if (telefono == null || telefono.isBlank()){
+            throw new IllegalArgumentException("El teléfono debe contener exactamente 9 dígitos numéricos.");
+        }
+        String limpio = telefono.trim();
+        if(!limpio.matches("\\d{9}")){
+            throw new IllegalArgumentException("El teléfono debe contener exactamente 9 digitos numéricos.");
+        }
+        this.telefono = limpio;
+    }
+
+    @Override
+    public String toString() {
+        return razonSocial + "(" + faena + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof  EmpresaMinera that)) return false;
+        return Objects.equals(rut,that.rut);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(rut);
     }
 }
