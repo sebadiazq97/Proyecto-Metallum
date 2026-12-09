@@ -4,9 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
+    <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="Merge remote-tracking branch 'origin/main'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/Inspeccionable.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/CamionExtraccion.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/EmpresaMinera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/MaquinariaMinera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/Perforadora.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -224,7 +229,8 @@
     <MESSAGE value="Script SQL" />
     <MESSAGE value="..." />
     <MESSAGE value="reformulacion" />
-    <option name="LAST_COMMIT_MESSAGE" value="reformulacion" />
+    <MESSAGE value="Merge remote-tracking branch 'origin/main'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge remote-tracking branch 'origin/main'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
