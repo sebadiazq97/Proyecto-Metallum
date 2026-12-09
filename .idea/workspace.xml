@@ -5,12 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +42,68 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.5052530666477257" />
+      <entry key="MS500" value="2.4116734696531976" />
+      <entry key="S2" value="4.765187838272915" />
+      <entry key="S5" value="6.337266902475152" />
+      <entry key="S10" value="7.097207752784483" />
+      <entry key="S30" value="9.000968648690787" />
+      <entry key="S60" value="13.889870404294049" />
+      <entry key="M2" value="22.98912587021609" />
+      <entry key="M5" value="37.349211874698625" />
+      <entry key="M10" value="45.9161650636557" />
+      <entry key="M15" value="49.478888806253394" />
+      <entry key="M30" value="53.4844246579978" />
+      <entry key="H1" value="55.67383230178427" />
+      <entry key="H2" value="56.81920250214009" />
+      <entry key="H4" value="57.40509281728508" />
+      <entry key="D1" value="57.90021571037207" />
+      <entry key="W1" value="57.98572950604055" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.051704318576109E-72" />
+      <entry key="S2" value="1.1968196065926387E-18" />
+      <entry key="S5" value="6.783629160001752E-8" />
+      <entry key="S10" value="2.6877230210399966E-4" />
+      <entry key="S30" value="0.10208303263241833" />
+      <entry key="S60" value="0.6332171133827678" />
+      <entry key="M2" value="1.861969622440882" />
+      <entry key="M5" value="3.95542398471066" />
+      <entry key="M10" value="5.220006002298875" />
+      <entry key="M15" value="5.745633288755406" />
+      <entry key="M30" value="6.3358474753417005" />
+      <entry key="H1" value="6.658040596295409" />
+      <entry key="H2" value="6.826464026943462" />
+      <entry key="H4" value="6.912581903144219" />
+      <entry key="D1" value="6.985339069727472" />
+      <entry key="W1" value="6.997903334196108" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.5859994854551268" />
+      <entry key="MS500" value="1.7391309382718387" />
+      <entry key="S2" value="4.45357595823912" />
+      <entry key="S5" value="6.183623723025353" />
+      <entry key="S10" value="7.014004650147635" />
+      <entry key="S30" value="9.057901617359224" />
+      <entry key="S60" value="14.453541319470308" />
+      <entry key="M2" value="24.76026671483613" />
+      <entry key="M5" value="41.23006745519945" />
+      <entry key="M10" value="51.0873472847925" />
+      <entry key="M15" value="55.18877438851233" />
+      <entry key="M30" value="59.80060185619975" />
+      <entry key="H1" value="62.321547251831895" />
+      <entry key="H2" value="63.640375473250565" />
+      <entry key="H4" value="64.314996404705" />
+      <entry key="D1" value="64.88510377695953" />
+      <entry key="W1" value="64.98356829730744" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1,
