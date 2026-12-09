@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" afterDir="false" />
-    </list>
+    <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
