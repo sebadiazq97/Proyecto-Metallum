@@ -96,7 +96,20 @@ public class EmpresaMinera {
     }
 
     public void setFaena(String faena) {
-        this.faena = faena;
+        if (faena == null || faena.isBlank()) {
+            throw new IllegalArgumentException("La faena principal es obligatoria");
+        }
+        String limpia = faena.trim();
+        if (!limpia.equals(FAENA_ESCONDIDA)
+            && !limpia.equals(FAENA_CHUQUICAMATA)
+            && !limpia.equals(FAENA_COLLAHUASI)
+            && !limpia.equals(FAENA_EL_TENIENTE)
+            && !limpia.equals(FAENA_LOS_PELAMBRES)){
+            throw new IllegalArgumentException(
+                    "Faena no válida. Debe ser Escondida, Chuquicamata, Collahuasi, El Teniente o Los Pelambres."
+            );
+        }
+        this.faena = limpia;
     }
 
     public String getTelefono() {
