@@ -1,6 +1,3 @@
-import duoc.metallum.model.MaquinariaMinera;
-import duoc.metallum.model.EmpresaMinera;
-
 package duoc.metallum.model;
 
 /**

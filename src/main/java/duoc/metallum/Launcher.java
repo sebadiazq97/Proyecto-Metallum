@@ -1,13 +1,13 @@
-package Aplicasion;
+package duoc.metallum;
 
 import javafx.application.Application;
 
 /**
- * Este será nuestro Punto de entrada para  la aplicación Metallum.
+ * Punto de entrada de la aplicación Metallum.
  */
 public class Launcher {
 
     public static void main(String[] args) {
-        Application.launch(cl.duoc.metallum.App.class, args);
+        Application.launch(App.class, args);
     }
 }
