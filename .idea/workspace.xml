@@ -26,12 +26,12 @@
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {}
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/sebadiazq97/Proyecto-Metallum.git",
-    "accountId": "4d906286-73fe-4f74-881c-e6dd7dd0366a"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sebadiazq97/Proyecto-Metallum.git&quot;,
+    &quot;accountId&quot;: &quot;4d906286-73fe-4f74-881c-e6dd7dd0366a&quot;
   }
-}]]></component>
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -45,61 +45,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5052530666477257" />
-      <entry key="MS500" value="2.4116734696531976" />
-      <entry key="S2" value="4.765187838272915" />
-      <entry key="S5" value="6.337266902475152" />
-      <entry key="S10" value="7.097207752784483" />
-      <entry key="S30" value="9.000968648690787" />
-      <entry key="S60" value="13.889870404294049" />
-      <entry key="M2" value="22.98912587021609" />
-      <entry key="M5" value="37.349211874698625" />
-      <entry key="M10" value="45.9161650636557" />
-      <entry key="M15" value="49.478888806253394" />
-      <entry key="M30" value="53.4844246579978" />
-      <entry key="H1" value="55.67383230178427" />
-      <entry key="H2" value="56.81920250214009" />
-      <entry key="H4" value="57.40509281728508" />
-      <entry key="D1" value="57.90021571037207" />
-      <entry key="W1" value="57.98572950604055" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000388610797954" />
+      <entry key="S2" value="1.0977314993146754" />
+      <entry key="S5" value="1.5662771682131877" />
+      <entry key="S10" value="2.053611338717981" />
+      <entry key="S30" value="2.6378162678954578" />
+      <entry key="S60" value="3.7585677015766676" />
+      <entry key="M2" value="10.062201978367934" />
+      <entry key="M5" value="31.449978734241636" />
+      <entry key="M10" value="50.495129364613845" />
+      <entry key="M15" value="59.74948479943513" />
+      <entry key="M30" value="71.07509331482149" />
+      <entry key="H1" value="77.67426716496738" />
+      <entry key="H2" value="81.24097696148368" />
+      <entry key="H4" value="83.09574496373327" />
+      <entry key="D1" value="84.67912595299262" />
+      <entry key="W1" value="84.95407436407406" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.051704318576109E-72" />
-      <entry key="S2" value="1.1968196065926387E-18" />
-      <entry key="S5" value="6.783629160001752E-8" />
-      <entry key="S10" value="2.6877230210399966E-4" />
-      <entry key="S30" value="0.10208303263241833" />
-      <entry key="S60" value="0.6332171133827678" />
-      <entry key="M2" value="1.861969622440882" />
-      <entry key="M5" value="3.95542398471066" />
-      <entry key="M10" value="5.220006002298875" />
-      <entry key="M15" value="5.745633288755406" />
-      <entry key="M30" value="6.3358474753417005" />
-      <entry key="H1" value="6.658040596295409" />
-      <entry key="H2" value="6.826464026943462" />
-      <entry key="H4" value="6.912581903144219" />
-      <entry key="D1" value="6.985339069727472" />
-      <entry key="W1" value="6.997903334196108" />
+      <entry key="MS500" value="3.9849650939929305E-159" />
+      <entry key="S2" value="2.512500346921398E-40" />
+      <entry key="S5" value="1.4456058749798418E-16" />
+      <entry key="S10" value="1.207304619418773E-8" />
+      <entry key="S30" value="0.002691227787924909" />
+      <entry key="S60" value="0.07832538415451841" />
+      <entry key="M2" value="0.6057945867019552" />
+      <entry key="M5" value="2.765459829385745" />
+      <entry key="M10" value="4.900713716409163" />
+      <entry key="M15" value="5.9774889821767045" />
+      <entry key="M30" value="7.320013380856606" />
+      <entry key="H1" value="8.112597960769005" />
+      <entry key="H2" value="8.543718561201961" />
+      <entry key="H4" value="8.76861797962415" />
+      <entry key="D1" value="8.960977731583473" />
+      <entry key="W1" value="8.994414047734328" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5859994854551268" />
-      <entry key="MS500" value="1.7391309382718387" />
-      <entry key="S2" value="4.45357595823912" />
-      <entry key="S5" value="6.183623723025353" />
-      <entry key="S10" value="7.014004650147635" />
-      <entry key="S30" value="9.057901617359224" />
-      <entry key="S60" value="14.453541319470308" />
-      <entry key="M2" value="24.76026671483613" />
-      <entry key="M5" value="41.23006745519945" />
-      <entry key="M10" value="51.0873472847925" />
-      <entry key="M15" value="55.18877438851233" />
-      <entry key="M30" value="59.80060185619975" />
-      <entry key="H1" value="62.321547251831895" />
-      <entry key="H2" value="63.640375473250565" />
-      <entry key="H4" value="64.314996404705" />
-      <entry key="D1" value="64.88510377695953" />
-      <entry key="W1" value="64.98356829730744" />
+      <entry key="MS100" value="1.513315063402082E-4" />
+      <entry key="MS500" value="0.17218308100937718" />
+      <entry key="S2" value="0.6974321509413449" />
+      <entry key="S5" value="1.2998814249626693" />
+      <entry key="S10" value="1.8734342885705515" />
+      <entry key="S30" value="2.5627665201290744" />
+      <entry key="S60" value="3.782195973237809" />
+      <entry key="M2" value="10.600499867972703" />
+      <entry key="M5" value="34.13496989459252" />
+      <entry key="M10" value="55.33161081904218" />
+      <entry key="M15" value="65.67634054806196" />
+      <entry key="M30" value="78.36499713542956" />
+      <entry key="H1" value="85.77041121923183" />
+      <entry key="H2" value="89.7760900997085" />
+      <entry key="H4" value="91.85996177755969" />
+      <entry key="D1" value="93.63935614467785" />
+      <entry key="W1" value="93.94838127274272" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -114,32 +114,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/sebastian/Escritorio/Proyecto-Metallum/src/main/java/cl/metallum",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Global Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "MavenSettings",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/sebastian/Escritorio/Proyecto-Metallum/src/main/java/cl/metallum&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/main/java/cl/metallum" />

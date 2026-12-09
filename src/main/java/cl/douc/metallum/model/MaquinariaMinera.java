@@ -60,4 +60,85 @@ public abstract class MaquinariaMinera implements Inspeccionable {
         return limpio;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El identificador de la maquinaria no puede ser negativo.");
+        }
+        this.id = id;
+    }
+
+    public String getCodigoInterno() {
+        return codigoInterno;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public void setMarca(String marca) {
+        if (marca == null || marca.isBlank()) {
+            throw new IllegalArgumentException("La marca de la maquinaria es obligatoria.");
+        }
+        this.marca = marca.trim();
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        if (modelo == null || modelo.isBlank()) {
+            throw new IllegalArgumentException("El modelo de la maquinaria es obligatorio.");
+        }
+        this.modelo = modelo.trim();
+    }
+
+    public int getAnioFabricacion() {
+        return anioFabricacion;
+    }
+
+    public void setAnioFabricacion(int anioFabricacion) {
+        if (anioFabricacion < 1990 || anioFabricacion > 2026) {
+            throw new IllegalArgumentException("El año de fabricación debe estar entre 1990 y 2026.");
+        }
+        this.anioFabricacion = anioFabricacion;
+    }
+
+    public double getHorasOperacion() {
+        return horasOperacion;
+    }
+
+    public void setHorasOperacion(double horasOperacion) {
+        if (horasOperacion < 0 || horasOperacion > 150000) {
+            throw new IllegalArgumentException("Las horas de operación deben estar entre 0 y 150.000.");
+        }
+        this.horasOperacion = horasOperacion;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        if (estado == null || estado.isBlank()) {
+            throw new IllegalArgumentException("El estado de la maquinaria es obligatorio.");
+        }
+        String limpio = estado.trim();
+        if (!limpio.equals(ESTADO_OPERATIVO)
+                && !limpio.equals(ESTADO_EN_MANTENCION)
+                && !limpio.equals(ESTADO_FUERA_DE_SERVICIO)
+                && !limpio.equals(ESTADO_RETIRADO)) {
+            throw new IllegalArgumentException(
+                    "Estado no válido. Debe ser Operativo, En Mantención, Fuera de Servicio o Retirado."
+            );
+        }
+        this.estado = limpio;
+    }
 }
+
+
+
