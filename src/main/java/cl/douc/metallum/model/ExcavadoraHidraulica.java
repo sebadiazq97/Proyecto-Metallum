@@ -60,3 +60,33 @@ public class ExcavadoraHidraulica extends MaquinariaMinera {
         this.trenRodaje = limpio;
 
     }
+
+    @Override
+    public String getTipo() {
+        return TIPO;
+    }
+
+    @Override
+    public double calcularCostoMantencion() {
+        double costo = COSTO_BASE + (VALOR_POR_M3 * capacidadBaldeM3);
+        if (RODAJE_ORUGAS.equals(trenRodaje)) {
+            costo += RECARGO_ORUGAS;
+        }
+        return costo;
+    }
+
+    @Override
+    public int calcularHorasRestantesMantencion() {
+        if (getHorasOperacion() == 0) {
+            return INTERVALO_INSPECCION_HORAS;
+        }
+        int cicloActual = (int) (getHorasOperacion() % INTERVALO_INSPECCION_HORAS);
+        return cicloActual == 0 ? 0 : INTERVALO_INSPECCION_HORAS - cicloActual;
+    }
+
+    @Override
+    public boolean requiereMantencionUrgente() {
+        return calcularHorasRestantesMantencion() <= UMBRAL_URGENCIA_HORAS;
+    }
+}
+    }
