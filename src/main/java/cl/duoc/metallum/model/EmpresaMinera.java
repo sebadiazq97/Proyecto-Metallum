@@ -55,8 +55,8 @@ public class EmpresaMinera {
             throw new IllegalArgumentException("El RUT de la empresa es obligatorio.");
         }
         String limpio = rut.trim().toUpperCase();
-        if (!limpio.matches("\\d{2}\\.\\d{3}\\.\\d{3}-[\\dK]")) {
-            throw new IllegalArgumentException("El RUT debe tener el formato XX.XXX.XXX-X.");
+        if (!limpio.matches("\\d{1,2}\\.\\d{3}\\.\\d{3}-[\\dK]")) {
+            throw new IllegalArgumentException("El RUT debe tener el formato XX.XXX.XXX-X o X.XXX.XXX-X.");
         }
         this.rut = limpio;
     }
