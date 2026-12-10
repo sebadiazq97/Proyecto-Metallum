@@ -6,15 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/App.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/Launcher.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/CamionExtraccion.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/EmpresaMinera.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/Inspeccionable.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/MaquinariaMinera.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/Perforadora.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cl/duoc/practicascene/proyectometallum/hello-view.fxml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/CamionExtraccion.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/CamionExtraccion.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
