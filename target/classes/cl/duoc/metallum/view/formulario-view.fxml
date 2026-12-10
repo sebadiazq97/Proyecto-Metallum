@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="580.0" prefWidth="880.0" stylesheets="@metallum-theme.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.metallum.controller.FormularioController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="window-header">
+            <children>
+                <Label fx:id="lblTituloFormulario" styleClass="window-title" text="Registrar Maquinaria" />
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+            </padding>
+            <children>
+                <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <!-- Sector 1: Datos Generales -->
+                        <VBox spacing="10.0" styleClass="panel-card" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="section-title" text="Datos Generales" />
+                                <Separator />
+                                <GridPane hgap="10.0" vgap="10.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="135.0" prefWidth="145.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="220.0" />
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="Código Interno:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtCodigo" promptText="MT-CAM-001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label text="Tipo Maquinaria:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <ComboBox fx:id="cbTipo" maxWidth="1.7976931348623157E308" promptText="Seleccione tipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <TextField fx:id="txtMarca" promptText="Ej: Komatsu" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                        <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <TextField fx:id="txtModelo" promptText="Ej: 930E" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                        <Label text="Año Fabricación:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                        <TextField fx:id="txtAnio" promptText="1990 - 2026" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                        <Label text="Horas Operación:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                        <TextField fx:id="txtHoras" promptText="0.0 - 150000.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                                        <Label text="Empresa Asociada:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                        <ComboBox fx:id="cbEmpresa" maxWidth="1.7976931348623157E308" promptText="Seleccione empresa" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                                        <Label text="Estado Operacional:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                        <ComboBox fx:id="cbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Sector 2: Datos Específicos según Tipo + Costo Estimado -->
+                        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <VBox spacing="8.0" styleClass="panel-card" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="section-title" text="Datos Específicos según Tipo" />
+                                        <Separator />
+
+                                        <Label styleClass="subsection-title" text="Camión de Extracción" />
+                                        <GridPane hgap="10.0" vgap="8.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints minWidth="145.0" prefWidth="155.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" prefWidth="200.0" />
+                                            </columnConstraints>
+                                            <children>
+                                                <Label text="Capacidad (ton):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="txtCapacidadToneladas" promptText="50.0 - 400.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="Tipo de Tracción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <ComboBox fx:id="cbTipoTraccion" maxWidth="1.7976931348623157E308" promptText="Seleccione tracción" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                            </children>
+                                        </GridPane>
+
+                                        <Label styleClass="subsection-title" text="Excavadora Hidráulica" />
+                                        <GridPane hgap="10.0" vgap="8.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints minWidth="145.0" prefWidth="155.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" prefWidth="200.0" />
+                                            </columnConstraints>
+                                            <children>
+                                                <Label text="Capacidad Balde (m³):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="txtCapacidadBalde" promptText="1.5 - 45.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="Tren de Rodaje:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <ComboBox fx:id="cbTrenRodaje" maxWidth="1.7976931348623157E308" promptText="Seleccione tren" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                            </children>
+                                        </GridPane>
+
+                                        <Label styleClass="subsection-title" text="Perforadora" />
+                                        <GridPane hgap="10.0" vgap="8.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints minWidth="145.0" prefWidth="155.0" />
+                                                <ColumnConstraints hgrow="ALWAYS" prefWidth="200.0" />
+                                            </columnConstraints>
+                                            <children>
+                                                <Label text="Diámetro (pulgadas):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                <TextField fx:id="txtDiametroPulgadas" promptText="4 - 16" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                <Label text="Sistema Perforación:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                <ComboBox fx:id="cbSistemaPerforacion" maxWidth="1.7976931348623157E308" promptText="Seleccione sistema" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                            </children>
+                                        </GridPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="4.0" styleClass="costo-card">
+                                    <children>
+                                        <Label styleClass="kpi-label" text="COSTO ESTIMADO DE MANTENCIÓN (CÁLCULO POLIMÓRFICO)" />
+                                        <Label fx:id="lblCostoEstimado" styleClass="costo-valor" text="\$0" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Label fx:id="lblError" styleClass="label-error" text="" wrapText="true" />
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onCancelar" styleClass="btn-secondary" text="Cancelar" />
+                        <Button mnemonicParsing="false" onAction="#onGuardar" styleClass="btn-primary" text="Guardar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

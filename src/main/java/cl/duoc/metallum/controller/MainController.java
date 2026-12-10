@@ -1,4 +1,4 @@
-ackage cl.duoc.metallum.controller;
+package cl.duoc.metallum.controller;
 
 import cl.duoc.metallum.dao.PersistenciaException;
 import cl.duoc.metallum.model.CamionExtraccion;
