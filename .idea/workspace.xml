@@ -5,8 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/EmpresaMinera.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/metallum/model/EmpresaMinera.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/cl/duoc/metallum/model/EmpresaMinera.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/cl/duoc/metallum/model/EmpresaMinera.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -264,6 +263,11 @@
           <properties class="java.lang.IllegalAccessException" package="java.lang" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cl/duoc/metallum/Launcher.java</url>
+          <line>7</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
