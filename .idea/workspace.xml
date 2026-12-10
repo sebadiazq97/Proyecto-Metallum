@@ -6,13 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="reformulacion">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/CamionExtraccion.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/EmpresaMinera.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/MaquinariaMinera.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/douc/metallum/model/Perforadora.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/Launcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/duoc/metallum/Launcher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/ExcavadoraHidraulica.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/App.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/Launcher.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/CamionExtraccion.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/EmpresaMinera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/ExcavadoraHidraulica.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/Inspeccionable.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/MaquinariaMinera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/duoc/metallum/model/Perforadora.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/cl/duoc/practicascene/proyectometallum/hello-view.fxml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -128,6 +130,7 @@
   &quot;keyToString&quot;: {
     &quot;Application.App.executor&quot;: &quot;Run&quot;,
     &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;Application.duoc.metallum.App.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
@@ -161,11 +164,11 @@
   </component>
   <component name="RunManager" selected="Application.App">
     <configuration name="App" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="cl.duoc.metallum.App" />
+      <option name="MAIN_CLASS_NAME" value="duoc.metallum.App" />
       <module name="metallum" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="cl.duoc.metallum.*" />
+          <option name="PATTERN" value="duoc.metallum.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>

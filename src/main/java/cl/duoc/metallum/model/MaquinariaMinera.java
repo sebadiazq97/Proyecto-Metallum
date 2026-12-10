@@ -1,10 +1,9 @@
-package duoc.metallum.model;
-import duoc.metallum.model.EmpresaMinera;
-import duoc.metallum.model.Inspeccionable;
+package cl.duoc.metallum.model;
 
-import java.lang.reflect.Constructor;
+import java.util.Objects;
+
 /**
- *Clase base abstracta para toda la maquinaria minera gestionada en Metallum.
+ * aqui estamos usando la Clase abstracta base para toda la maquinaria minera gestionada por Metallum.
  */
 public abstract class MaquinariaMinera implements Inspeccionable {
 
@@ -22,26 +21,34 @@ public abstract class MaquinariaMinera implements Inspeccionable {
     private String estado;
     private EmpresaMinera empresa;
 
-    /**
-     * Constructor para registrar una maquinaria nueva (id = 0 y estado inicial Operativo).
-     */
-    protected MaquinariaMinera(String codigoInterno, String marca, String modelo,
-                               int anioFabricacion, double horasOperacion, EmpresaMinera empresa) {
+    protected MaquinariaMinera(
+            String codigoInterno,
+            String marca,
+            String modelo,
+            int anioFabricacion,
+            double horasOperacion,
+            EmpresaMinera empresa
+    ) {
         this.id = 0;
         this.codigoInterno = validarCodigoInterno(codigoInterno);
         setMarca(marca);
         setModelo(modelo);
         setAnioFabricacion(anioFabricacion);
         setHorasOperacion(horasOperacion);
-        this.estado = ESTADO_OPERATIVO;
         setEmpresa(empresa);
+        this.estado = ESTADO_OPERATIVO;
     }
-    /**
-      * Constructor completo para reconstruir un registro persistido desde MySQL.
-      */
-    protected MaquinariaMinera(int id, String codigoInterno, String marca, String modelo,
-                               int anioFabricacion, double horasOperacion, String estado,
-                               EmpresaMinera empresa) {
+
+    protected MaquinariaMinera(
+            int id,
+            String codigoInterno,
+            String marca,
+            String modelo,
+            int anioFabricacion,
+            double horasOperacion,
+            String estado,
+            EmpresaMinera empresa
+    ) {
         setId(id);
         this.codigoInterno = validarCodigoInterno(codigoInterno);
         setMarca(marca);
@@ -58,7 +65,7 @@ public abstract class MaquinariaMinera implements Inspeccionable {
         }
         String limpio = codigo.trim().toUpperCase();
         if (!limpio.matches("MT-[A-Z]{3}-\\d{3}")) {
-            throw new IllegalArgumentException("El código interno debe tener el formato MT-XXX-000 (ej: MT-CAM-001).");
+            throw new IllegalArgumentException("El código interno debe tener el formato MT-XXX-000 (ej. MT-CAM-001).");
         }
         return limpio;
     }
@@ -69,7 +76,7 @@ public abstract class MaquinariaMinera implements Inspeccionable {
 
     public void setId(int id) {
         if (id < 0) {
-            throw new IllegalArgumentException("El identificador de la maquinaria no puede ser negativo.");
+            throw new IllegalArgumentException("El identificador no puede ser negativo.");
         }
         this.id = id;
     }
@@ -84,7 +91,7 @@ public abstract class MaquinariaMinera implements Inspeccionable {
 
     public void setMarca(String marca) {
         if (marca == null || marca.isBlank()) {
-            throw new IllegalArgumentException("La marca de la maquinaria es obligatoria.");
+            throw new IllegalArgumentException("La marca es obligatoria.");
         }
         this.marca = marca.trim();
     }
@@ -95,7 +102,7 @@ public abstract class MaquinariaMinera implements Inspeccionable {
 
     public void setModelo(String modelo) {
         if (modelo == null || modelo.isBlank()) {
-            throw new IllegalArgumentException("El modelo de la maquinaria es obligatorio.");
+            throw new IllegalArgumentException("El modelo es obligatorio.");
         }
         this.modelo = modelo.trim();
     }
@@ -116,8 +123,8 @@ public abstract class MaquinariaMinera implements Inspeccionable {
     }
 
     public void setHorasOperacion(double horasOperacion) {
-        if (horasOperacion < 0 || horasOperacion > 150000) {
-            throw new IllegalArgumentException("Las horas de operación deben estar entre 0 y 150.000.");
+        if (horasOperacion < 0.0 || horasOperacion > 150000.0) {
+            throw new IllegalArgumentException("Las horas de operación deben estar entre 0.0 y 150000.0.");
         }
         this.horasOperacion = horasOperacion;
     }
@@ -128,7 +135,7 @@ public abstract class MaquinariaMinera implements Inspeccionable {
 
     public void setEstado(String estado) {
         if (estado == null || estado.isBlank()) {
-            throw new IllegalArgumentException("El estado de la maquinaria es obligatorio.");
+            throw new IllegalArgumentException("El estado operacional es obligatorio.");
         }
         String limpio = estado.trim();
         if (!limpio.equals(ESTADO_OPERATIVO)
@@ -140,7 +147,9 @@ public abstract class MaquinariaMinera implements Inspeccionable {
             );
         }
         this.estado = limpio;
-    }public EmpresaMinera getEmpresa() {
+    }
+
+    public EmpresaMinera getEmpresa() {
         return empresa;
     }
 
@@ -156,10 +165,10 @@ public abstract class MaquinariaMinera implements Inspeccionable {
     public abstract double calcularCostoMantencion();
 
     /**
-     * Sobrecarga funcional que aplica un porcentaje de descuento (0% a 50%) al costo base calculado.
+     * Para Sobrecarga funcional de cálculo de costo aplicando un porcentaje de descuento entre 0 y 50.
      */
     public double calcularCostoMantencion(double porcentajeDescuento) {
-        if (porcentajeDescuento < 0 || porcentajeDescuento > 50) {
+        if (porcentajeDescuento < 0.0 || porcentajeDescuento > 50.0) {
             throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 50.");
         }
         double costoBase = calcularCostoMantencion();
@@ -167,15 +176,14 @@ public abstract class MaquinariaMinera implements Inspeccionable {
     }
 
     @Override
-    public String toString() {
-        return codigoInterno + " - " + getTipo() + " (" + marca + " " + modelo + ")";
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof MaquinariaMinera that)) return false;
+        return Objects.equals(codigoInterno, that.codigoInterno);
     }
 
-    public abstract int calcularHorasRestantesMantencion();
-
-    public abstract boolean requiereMantencionUrgente();
+    @Override
+    public int hashCode() {
+        return Objects.hash(codigoInterno);
+    }
 }
-
-
-
-
