@@ -76,3 +76,55 @@ public class MetallumRepository {
         }
         empresaDAO.eliminar(idEmpresa);
     }
+    // =====================================================
+    // ==================== MAQUINARIAS ====================
+    // =====================================================
+
+    public List<MaquinariaMinera> obtenerMaquinarias() throws PersistenciaException {
+        return maquinariaDAO.obtenerTodos();
+    }
+
+    public MaquinariaMinera buscarMaquinariaPorCodigo(String codigoInterno) throws PersistenciaException {
+        return maquinariaDAO.buscarPorCodigo(codigoInterno);
+    }
+
+    public void registrarMaquinaria(MaquinariaMinera maquinaria) throws PersistenciaException {
+        if (maquinaria == null) {
+            throw new IllegalArgumentException("La maquinaria es obligatoria.");
+        }
+        if (maquinaria.getEmpresa() == null || maquinaria.getEmpresa().getId() <= 0) {
+            throw new IllegalArgumentException("Debe asociar una empresa minera registrada.");
+        }
+        MaquinariaMinera existente = maquinariaDAO.buscarPorCodigo(maquinaria.getCodigoInterno());
+        if (existente != null) {
+            throw new IllegalArgumentException(
+                    "Ya existe una maquinaria con el código interno " + maquinaria.getCodigoInterno() + "."
+            );
+        }
+        maquinaria.setEstado(MaquinariaMinera.ESTADO_OPERATIVO);
+        maquinariaDAO.insertar(maquinaria);
+    }
+
+    public void actualizarMaquinaria(MaquinariaMinera maquinaria) throws PersistenciaException {
+        if (maquinaria == null) {
+            throw new IllegalArgumentException("La maquinaria es obligatoria.");
+        }
+        if (maquinaria.getEmpresa() == null || maquinaria.getEmpresa().getId() <= 0) {
+            throw new IllegalArgumentException("Debe asociar una empresa minera registrada.");
+        }
+        MaquinariaMinera existente = maquinariaDAO.buscarPorCodigo(maquinaria.getCodigoInterno());
+        if (existente == null) {
+            throw new IllegalArgumentException(
+                    "No se encontró la maquinaria con código " + maquinaria.getCodigoInterno() + "."
+            );
+        }
+        maquinariaDAO.actualizar(maquinaria);
+    }
+
+    public void eliminarMaquinaria(String codigoInterno) throws PersistenciaException {
+        if (codigoInterno == null || codigoInterno.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar un código interno válido.");
+        }
+        maquinariaDAO.eliminar(codigoInterno);
+    }
+}
