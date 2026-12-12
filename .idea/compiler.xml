@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="metallum" />
+        <module name="Proyecto-Metallum" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
