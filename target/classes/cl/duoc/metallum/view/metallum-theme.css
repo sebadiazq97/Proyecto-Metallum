@@ -12,7 +12,7 @@
 
 /* Banner borde a borde (1280x156), optimizado para la imagen 8:1 */
 .header-banner {
-    -fx-background-image: url("banner-minero.jpeg");
+    -fx-background-image: url("imagenes/banner-minero.jpeg");
     -fx-background-size: cover;
     -fx-background-position: right center;
     -fx-background-repeat: no-repeat;

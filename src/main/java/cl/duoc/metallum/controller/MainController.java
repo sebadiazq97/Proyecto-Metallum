@@ -40,7 +40,7 @@ public class MainController {
 
     private static final String OPCION_TODOS_TIPOS = "Todos los tipos";
     private static final String OPCION_TODOS_ESTADOS = "Todos los estados";
-    private static final String RUTA_LOGO_BANNER = "/cl/duoc/metallum/view/logo-metallum.png";
+    private static final String RUTA_LOGO_BANNER = "/cl/duoc/metallum/view/imagenes/logo-metallum.png";
 
     @FXML private ImageView imgBanner;
     @FXML private Label lblEstadoConexion;

@@ -34,7 +34,7 @@
                            <children>
                               <ImageView fx:id="imgBanner" fitHeight="143.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@logo-metallum.png" />
+                                    <Image url="@imagenes/logo-metallum.png" />
                                  </image>
                               </ImageView>
                               <VBox fx:id="brandTextVBox" alignment="CENTER_LEFT" prefHeight="84.0" prefWidth="510.0" spacing="4.0">
@@ -82,7 +82,7 @@
                            <children>
                               <ImageView fx:id="imgKpiTotal" fitHeight="75.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@total-maquinarias.png" />
+                                    <Image url="@imagenes/total-maquinarias.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -114,7 +114,7 @@
                            <children>
                               <ImageView fx:id="imgKpiOperativas" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@operativas.png" />
+                                    <Image url="@imagenes/operativas.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -146,7 +146,7 @@
                            <children>
                               <ImageView fx:id="imgKpiMantencion" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@en-mantencion.png" />
+                                    <Image url="@imagenes/en-mantencion.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -178,7 +178,7 @@
                            <children>
                               <ImageView fx:id="imgKpiFueraServicio" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@fuera-de-servicio.png" />
+                                    <Image url="@imagenes/fuera-de-servicio.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -220,7 +220,7 @@
                <children>
                   <ImageView fx:id="imgSectionLogo" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@logo-metallum.png" />
+                        <Image url="@imagenes/logo-metallum.png" />
                      </image>
                   </ImageView>
                   <Label fx:id="lblSectionTitle" prefHeight="30.0" styleClass="section-title" text="Gestión de Maquinarias">
@@ -241,7 +241,7 @@
                      <children>
                         <ImageView fx:id="imgBuscar" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@lupa.png" />
+                              <Image url="@imagenes/lupa.png" />
                            </image>
                         </ImageView>
                         <TextField fx:id="txtBuscar" prefHeight="32.0" promptText="Buscar por código, marca o modelo..." styleClass="search-field" HBox.hgrow="ALWAYS" />
