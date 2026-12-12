@@ -33,9 +33,9 @@ public class MetallumRepository {
             return false;
         }
     }
-    // ==================================================
-    // ==================== EMPRESAS ====================
-    // ==================================================
+    // ===================================================
+    // ==================== EMPRESAS =====================
+    // ===================================================
 
     public List<EmpresaMinera> obtenerEmpresas() throws PersistenciaException {
         return empresaDAO.obtenerTodos();

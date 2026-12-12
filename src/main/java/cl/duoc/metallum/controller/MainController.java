@@ -40,6 +40,7 @@ public class MainController {
 
     private static final String OPCION_TODOS_TIPOS = "Todos los tipos";
     private static final String OPCION_TODOS_ESTADOS = "Todos los estados";
+    private static final String RUTA_LOGO_BANNER = "/cl/duoc/metallum/view/logo-metallum.png";
 
     @FXML private ImageView imgBanner;
     @FXML private Label lblEstadoConexion;
@@ -83,7 +84,10 @@ public class MainController {
     }
 
     private void cargarBannerOpcional() {
-        URL recurso = getClass().getResource("/cl/duoc/metallum/images/banner-minero.jpg");
+        if (imgBanner == null || imgBanner.getImage() != null) {
+            return;
+        }
+        URL recurso = getClass().getResource(RUTA_LOGO_BANNER);
         if (recurso != null) {
             imgBanner.setImage(new Image(recurso.toExternalForm()));
         }
@@ -220,7 +224,7 @@ public class MainController {
                     "Seleccione una maquinaria de la tabla para editar.");
             return;
         }
-        abrirFormularioMaquinaria(seleccionada);
+        editarMaquinaria(seleccionada);
     }
 
     @FXML
@@ -231,7 +235,25 @@ public class MainController {
                     "Seleccione una maquinaria de la tabla para consultar su ficha.");
             return;
         }
+        abrirFicha(m);
+    }
 
+    @FXML
+    private void onEliminarMaquinaria() {
+        MaquinariaMinera seleccionada = tablaMaquinarias.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida",
+                    "Seleccione una maquinaria de la tabla para eliminar.");
+            return;
+        }
+        eliminarMaquinaria(seleccionada);
+    }
+
+    private void editarMaquinaria(MaquinariaMinera maquinaria) {
+        abrirFormularioMaquinaria(maquinaria);
+    }
+
+    private void abrirFicha(MaquinariaMinera m) {
         StringBuilder detalle = new StringBuilder();
         detalle.append("Código Interno: ").append(m.getCodigoInterno()).append("\n");
         detalle.append("Tipo: ").append(m.getTipo()).append("\n");
@@ -262,15 +284,7 @@ public class MainController {
         mostrarAlerta(Alert.AlertType.INFORMATION, "Ficha Técnica — " + m.getCodigoInterno(), detalle.toString());
     }
 
-    @FXML
-    private void onEliminarMaquinaria() {
-        MaquinariaMinera seleccionada = tablaMaquinarias.getSelectionModel().getSelectedItem();
-        if (seleccionada == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida",
-                    "Seleccione una maquinaria de la tabla para eliminar.");
-            return;
-        }
-
+    private void eliminarMaquinaria(MaquinariaMinera seleccionada) {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar Eliminación");
         confirmacion.setHeaderText("¿Eliminar maquinaria " + seleccionada.getCodigoInterno() + "?");

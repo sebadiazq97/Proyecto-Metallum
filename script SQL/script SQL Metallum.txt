@@ -1,11 +1,14 @@
-CREATE DATABASE IF NOT EXISTS metallum_db
+-- Reinicia la base de datos para asegurar columnas compatibles con los DAO JDBC
+DROP DATABASE IF EXISTS metallum_db;
+
+CREATE DATABASE metallum_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE metallum_db;
 
 CREATE TABLE IF NOT EXISTS empresas_mineras (
-    id_empresa INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     rut VARCHAR(12) NOT NULL UNIQUE,
     razon_social VARCHAR(120) NOT NULL,
     faena VARCHAR(60) NOT NULL,
@@ -13,13 +16,14 @@ CREATE TABLE IF NOT EXISTS empresas_mineras (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS maquinarias_mineras (
-    codigo_interno VARCHAR(10) PRIMARY KEY,
-    tipo_maquinaria VARCHAR(30) NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo_interno VARCHAR(10) NOT NULL UNIQUE,
+    tipo VARCHAR(30) NOT NULL,
     marca VARCHAR(50) NOT NULL,
     modelo VARCHAR(60) NOT NULL,
     anio_fabricacion INT NOT NULL,
     horas_operacion DECIMAL(10,1) NOT NULL,
-    estado VARCHAR(25) NOT NULL DEFAULT 'OPERATIVO',
+    estado VARCHAR(25) NOT NULL DEFAULT 'Operativo',
     id_empresa INT NOT NULL,
     capacidad_toneladas DECIMAL(6,1) NULL,
     tipo_traccion VARCHAR(25) NULL,
@@ -28,11 +32,11 @@ CREATE TABLE IF NOT EXISTS maquinarias_mineras (
     diametro_pulgadas INT NULL,
     sistema_perforacion VARCHAR(25) NULL,
     CONSTRAINT fk_maquinaria_empresa
-        FOREIGN KEY (id_empresa) REFERENCES empresas_mineras(id_empresa)
+        FOREIGN KEY (id_empresa) REFERENCES empresas_mineras(id)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     INDEX idx_maquinaria_empresa (id_empresa),
-    INDEX idx_maquinaria_tipo_estado (tipo_maquinaria, estado)
+    INDEX idx_maquinaria_tipo_estado (tipo, estado)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO empresas_mineras (rut, razon_social, faena, telefono) VALUES
@@ -41,13 +45,13 @@ INSERT INTO empresas_mineras (rut, razon_social, faena, telefono) VALUES
 ON DUPLICATE KEY UPDATE razon_social = VALUES(razon_social);
 
 INSERT INTO maquinarias_mineras (
-    codigo_interno, tipo_maquinaria, marca, modelo, anio_fabricacion,
+    codigo_interno, tipo, marca, modelo, anio_fabricacion,
     horas_operacion, estado, id_empresa,
     capacidad_toneladas, tipo_traccion,
     capacidad_balde_m3, tren_rodaje,
     diametro_pulgadas, sistema_perforacion
 ) VALUES
-    ('MT-CAM-001', 'CAMION_EXTRACCION', 'Caterpillar', '797F', 2021, 14200.5, 'OPERATIVO', 1, 360.0, 'Mecánica', NULL, NULL, NULL, NULL),
-    ('MT-EXC-002', 'EXCAVADORA_HIDRAULICA', 'Komatsu', 'PC2000-8', 2020, 9850.0, 'OPERATIVO', 1, NULL, NULL, 19.0, 'Orugas', NULL, NULL),
-    ('MT-PER-003', 'PERFORADORA', 'Atlas Copco', 'Pit Viper 271', 2022, 6120.0, 'OPERATIVO', 2, NULL, NULL, NULL, NULL, 10, 'Rotativa')
+    ('MT-CAM-001', 'Camión de Extracción', 'Caterpillar', '797F', 2021, 14200.5, 'Operativo', 1, 360.0, 'Mecánica', NULL, NULL, NULL, NULL),
+    ('MT-EXC-002', 'Excavadora Hidráulica', 'Komatsu', 'PC2000-8', 2020, 9850.0, 'Operativo', 1, NULL, NULL, 19.0, 'Orugas', NULL, NULL),
+    ('MT-PER-003', 'Perforadora', 'Atlas Copco', 'Pit Viper 271', 2022, 6120.0, 'Operativo', 2, NULL, NULL, NULL, NULL, 10, 'Rotativa')
 ON DUPLICATE KEY UPDATE horas_operacion = VALUES(horas_operacion);
