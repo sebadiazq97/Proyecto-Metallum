@@ -12,21 +12,35 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.net.URL;
+
 /**
  * Clase principal de la aplicación JavaFX Metallum.
+ * Ensambla la capa de persistencia JDBC, el repositorio y la vista principal.
  */
 public class App extends Application {
 
+    private static final String RUTA_MAIN_VIEW = "/cl/duoc/metallum/view/main-view.fxml";
+
     @Override
-    public void start(Stage stage) throws Exception {
+    public void start(Stage stage) throws IOException {
         EmpresaDAO empresaDAO = new EmpresaJdbcDAO();
         MaquinariaDAO maquinariaDAO = new MaquinariaJdbcDAO();
         MetallumRepository repository = new MetallumRepository(empresaDAO, maquinariaDAO);
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/metallum/view/main-view.fxml"));
+        URL fxmlUrl = getClass().getResource(RUTA_MAIN_VIEW);
+        if (fxmlUrl == null) {
+            throw new IllegalStateException("No se encontró el archivo FXML principal: " + RUTA_MAIN_VIEW);
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
         Parent root = loader.load();
 
         MainController controller = loader.getController();
+        if (controller == null) {
+            throw new IllegalStateException("No se pudo inicializar MainController desde " + RUTA_MAIN_VIEW);
+        }
         controller.setRepository(repository);
 
         Scene scene = new Scene(root);

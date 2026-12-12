@@ -9,8 +9,8 @@ import cl.duoc.metallum.model.MaquinariaMinera;
 import java.util.List;
 
 /**
- * Se pondrá la Capa de Repository y cera única para los controladores.
- * Aquí la Centraliza reglas de negocio de unicidad e integridad referencial.
+ * Capa de repositorio central para los controladores.
+ * Coordina los DAO y centraliza las reglas de negocio de unicidad e integridad referencial.
  */
 public class MetallumRepository {
 
@@ -33,6 +33,7 @@ public class MetallumRepository {
             return false;
         }
     }
+
     // ===================================================
     // ==================== EMPRESAS =====================
     // ===================================================
@@ -42,16 +43,20 @@ public class MetallumRepository {
     }
 
     public EmpresaMinera buscarEmpresaPorRut(String rut) throws PersistenciaException {
-        return empresaDAO.buscarPorRut(rut);
+        if (rut == null || rut.isBlank()) {
+            return null;
+        }
+        return empresaDAO.buscarPorRut(rut.trim().toUpperCase());
     }
 
     public void registrarEmpresa(EmpresaMinera empresa) throws PersistenciaException {
         if (empresa == null) {
             throw new IllegalArgumentException("La empresa es obligatoria.");
         }
-        EmpresaMinera existente = empresaDAO.buscarPorRut(empresa.getRut());
+        String rutNormalizado = empresa.getRut().trim().toUpperCase();
+        EmpresaMinera existente = empresaDAO.buscarPorRut(rutNormalizado);
         if (existente != null) {
-            throw new IllegalArgumentException("Ya existe una empresa registrada con el RUT " + empresa.getRut() + ".");
+            throw new IllegalArgumentException("Ya existe una empresa registrada con el RUT " + rutNormalizado + ".");
         }
         empresaDAO.insertar(empresa);
     }
@@ -60,14 +65,18 @@ public class MetallumRepository {
         if (empresa == null || empresa.getId() <= 0) {
             throw new IllegalArgumentException("Debe seleccionar una empresa válida para actualizar.");
         }
-        EmpresaMinera existenteConRut = empresaDAO.buscarPorRut(empresa.getRut());
+        String rutNormalizado = empresa.getRut().trim().toUpperCase();
+        EmpresaMinera existenteConRut = empresaDAO.buscarPorRut(rutNormalizado);
         if (existenteConRut != null && existenteConRut.getId() != empresa.getId()) {
-            throw new IllegalArgumentException("El RUT " + empresa.getRut() + " ya pertenece a otra empresa.");
+            throw new IllegalArgumentException("El RUT " + rutNormalizado + " ya pertenece a otra empresa.");
         }
         empresaDAO.actualizar(empresa);
     }
 
     public void eliminarEmpresa(int idEmpresa) throws PersistenciaException {
+        if (idEmpresa <= 0) {
+            throw new IllegalArgumentException("Debe seleccionar una empresa válida para eliminar.");
+        }
         int asociadas = maquinariaDAO.contarPorEmpresa(idEmpresa);
         if (asociadas > 0) {
             throw new IllegalArgumentException(
@@ -76,6 +85,7 @@ public class MetallumRepository {
         }
         empresaDAO.eliminar(idEmpresa);
     }
+
     // =====================================================
     // ==================== MAQUINARIAS ====================
     // =====================================================
@@ -85,7 +95,10 @@ public class MetallumRepository {
     }
 
     public MaquinariaMinera buscarMaquinariaPorCodigo(String codigoInterno) throws PersistenciaException {
-        return maquinariaDAO.buscarPorCodigo(codigoInterno);
+        if (codigoInterno == null || codigoInterno.isBlank()) {
+            return null;
+        }
+        return maquinariaDAO.buscarPorCodigo(codigoInterno.trim().toUpperCase());
     }
 
     public void registrarMaquinaria(MaquinariaMinera maquinaria) throws PersistenciaException {
@@ -95,10 +108,11 @@ public class MetallumRepository {
         if (maquinaria.getEmpresa() == null || maquinaria.getEmpresa().getId() <= 0) {
             throw new IllegalArgumentException("Debe asociar una empresa minera registrada.");
         }
-        MaquinariaMinera existente = maquinariaDAO.buscarPorCodigo(maquinaria.getCodigoInterno());
+        String codigoNormalizado = maquinaria.getCodigoInterno().trim().toUpperCase();
+        MaquinariaMinera existente = maquinariaDAO.buscarPorCodigo(codigoNormalizado);
         if (existente != null) {
             throw new IllegalArgumentException(
-                    "Ya existe una maquinaria con el código interno " + maquinaria.getCodigoInterno() + "."
+                    "Ya existe una maquinaria con el código interno " + codigoNormalizado + "."
             );
         }
         maquinaria.setEstado(MaquinariaMinera.ESTADO_OPERATIVO);
@@ -112,10 +126,11 @@ public class MetallumRepository {
         if (maquinaria.getEmpresa() == null || maquinaria.getEmpresa().getId() <= 0) {
             throw new IllegalArgumentException("Debe asociar una empresa minera registrada.");
         }
-        MaquinariaMinera existente = maquinariaDAO.buscarPorCodigo(maquinaria.getCodigoInterno());
+        String codigoNormalizado = maquinaria.getCodigoInterno().trim().toUpperCase();
+        MaquinariaMinera existente = maquinariaDAO.buscarPorCodigo(codigoNormalizado);
         if (existente == null) {
             throw new IllegalArgumentException(
-                    "No se encontró la maquinaria con código " + maquinaria.getCodigoInterno() + "."
+                    "No se encontró la maquinaria con código " + codigoNormalizado + "."
             );
         }
         maquinariaDAO.actualizar(maquinaria);
@@ -125,6 +140,6 @@ public class MetallumRepository {
         if (codigoInterno == null || codigoInterno.isBlank()) {
             throw new IllegalArgumentException("Debe indicar un código interno válido.");
         }
-        maquinariaDAO.eliminar(codigoInterno);
+        maquinariaDAO.eliminar(codigoInterno.trim().toUpperCase());
     }
 }

@@ -114,6 +114,10 @@ public class FormularioController {
     }
 
     private void cargarEmpresas() {
+        if (repository == null) {
+            lblError.setText("No hay repositorio disponible para cargar empresas.");
+            return;
+        }
         try {
             List<EmpresaMinera> empresas = repository.obtenerEmpresas();
             cbEmpresa.setItems(FXCollections.observableArrayList(empresas));
@@ -218,6 +222,11 @@ public class FormularioController {
     private void onGuardar() {
         lblError.setText("");
 
+        if (repository == null) {
+            lblError.setText("No hay repositorio disponible para guardar la maquinaria.");
+            return;
+        }
+
         try {
             MaquinariaMinera maquinaria = construirMaquinariaDesdeFormulario();
 
@@ -248,6 +257,9 @@ public class FormularioController {
         int anio = Integer.parseInt(txtAnio.getText().trim());
         double horas = parseDoubleFlexible(txtHoras.getText());
         EmpresaMinera empresa = cbEmpresa.getValue();
+        if (empresa == null) {
+            throw new IllegalArgumentException("Debe seleccionar una empresa minera.");
+        }
         String estado = cbEstado.getValue();
 
         if (CamionExtraccion.TIPO.equals(tipo)) {

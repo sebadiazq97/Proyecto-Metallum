@@ -55,12 +55,15 @@ public class EmpresaJdbcDAO implements EmpresaDAO {
 
     @Override
     public EmpresaMinera buscarPorRut(String rut) throws PersistenciaException {
+        if (rut == null || rut.isBlank()) {
+            return null;
+        }
         String sql = "SELECT id, rut, razon_social, faena, telefono FROM empresas_mineras WHERE rut = ?";
 
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, rut);
+            ps.setString(1, rut.trim().toUpperCase());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return mapearEmpresa(rs);
@@ -79,10 +82,10 @@ public class EmpresaJdbcDAO implements EmpresaDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setString(1, empresa.getRut());
-            ps.setString(2, empresa.getRazonSocial());
-            ps.setString(3, empresa.getFaena());
-            ps.setString(4, empresa.getTelefono());
+            ps.setString(1, empresa.getRut().trim().toUpperCase());
+            ps.setString(2, empresa.getRazonSocial().trim());
+            ps.setString(3, empresa.getFaena().trim());
+            ps.setString(4, empresa.getTelefono().trim());
             ps.executeUpdate();
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
@@ -102,12 +105,16 @@ public class EmpresaJdbcDAO implements EmpresaDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, empresa.getRut());
-            ps.setString(2, empresa.getRazonSocial());
-            ps.setString(3, empresa.getFaena());
-            ps.setString(4, empresa.getTelefono());
+            ps.setString(1, empresa.getRut().trim().toUpperCase());
+            ps.setString(2, empresa.getRazonSocial().trim());
+            ps.setString(3, empresa.getFaena().trim());
+            ps.setString(4, empresa.getTelefono().trim());
             ps.setInt(5, empresa.getId());
-            ps.executeUpdate();
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró la empresa con ID " + empresa.getId() + " para actualizar.");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al actualizar la empresa en MySQL: " + e.getMessage(), e);
         }
@@ -121,7 +128,10 @@ public class EmpresaJdbcDAO implements EmpresaDAO {
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró la empresa con ID " + id + " para eliminar.");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar la empresa en MySQL: " + e.getMessage(), e);
         }

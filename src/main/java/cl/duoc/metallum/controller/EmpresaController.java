@@ -20,6 +20,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,6 +28,8 @@ import java.util.List;
  * Controlador de la ventana secundaria de gestión de empresas mineras.
  */
 public class EmpresaController {
+
+    private static final String RUTA_FORMULARIO_EMPRESA = "/cl/duoc/metallum/view/empresa-formulario-view.fxml";
 
     @FXML private TextField txtBuscarEmpresa;
     @FXML private TableView<EmpresaMinera> tablaEmpresas;
@@ -57,10 +60,17 @@ public class EmpresaController {
     }
 
     private void cargarEmpresas() {
+        if (repository == null) {
+            listaEmpresas = new ArrayList<>();
+            aplicarFiltro();
+            return;
+        }
         try {
             listaEmpresas = repository.obtenerEmpresas();
             aplicarFiltro();
         } catch (PersistenciaException e) {
+            listaEmpresas = new ArrayList<>();
+            aplicarFiltro();
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", e.getMessage());
         }
     }
@@ -126,9 +136,13 @@ public class EmpresaController {
 
     private void abrirFormularioEmpresa(EmpresaMinera empresaEditar) {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/cl/duoc/metallum/view/empresa-formulario-view.fxml")
-            );
+            URL recurso = getClass().getResource(RUTA_FORMULARIO_EMPRESA);
+            if (recurso == null) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Recurso no encontrado",
+                        "No se encontró la vista " + RUTA_FORMULARIO_EMPRESA);
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(recurso);
             Parent root = loader.load();
 
             EmpresaFormularioController controller = loader.getController();

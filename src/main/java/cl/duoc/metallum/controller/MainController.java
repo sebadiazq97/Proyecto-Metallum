@@ -41,6 +41,8 @@ public class MainController {
     private static final String OPCION_TODOS_TIPOS = "Todos los tipos";
     private static final String OPCION_TODOS_ESTADOS = "Todos los estados";
     private static final String RUTA_LOGO_BANNER = "/cl/duoc/metallum/view/imagenes/logo-metallum.png";
+    private static final String RUTA_EMPRESAS_VIEW = "/cl/duoc/metallum/view/empresas-view.fxml";
+    private static final String RUTA_FORMULARIO_VIEW = "/cl/duoc/metallum/view/formulario-view.fxml";
 
     @FXML private ImageView imgBanner;
     @FXML private Label lblEstadoConexion;
@@ -140,11 +142,20 @@ public class MainController {
     }
 
     private void cargarMaquinarias() {
+        if (repository == null) {
+            listaMaquinarias = new ArrayList<>();
+            actualizarContadores();
+            aplicarFiltros();
+            return;
+        }
         try {
             listaMaquinarias = repository.obtenerMaquinarias();
             actualizarContadores();
             aplicarFiltros();
         } catch (PersistenciaException e) {
+            listaMaquinarias = new ArrayList<>();
+            actualizarContadores();
+            aplicarFiltros();
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
                     "No se pudieron cargar las maquinarias desde MySQL.\n" + e.getMessage());
         }
@@ -304,7 +315,13 @@ public class MainController {
     @FXML
     private void onGestionarEmpresas() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/metallum/view/empresas-view.fxml"));
+            URL recurso = getClass().getResource(RUTA_EMPRESAS_VIEW);
+            if (recurso == null) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Recurso no encontrado",
+                        "No se encontró la vista " + RUTA_EMPRESAS_VIEW);
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(recurso);
             Parent root = loader.load();
 
             EmpresaController controller = loader.getController();
@@ -328,7 +345,13 @@ public class MainController {
 
     private void abrirFormularioMaquinaria(MaquinariaMinera maquinariaEditar) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/metallum/view/formulario-view.fxml"));
+            URL recurso = getClass().getResource(RUTA_FORMULARIO_VIEW);
+            if (recurso == null) {
+                mostrarAlerta(Alert.AlertType.ERROR, "Recurso no encontrado",
+                        "No se encontró la vista " + RUTA_FORMULARIO_VIEW);
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(recurso);
             Parent root = loader.load();
 
             FormularioController controller = loader.getController();

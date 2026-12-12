@@ -60,6 +60,11 @@ public class EmpresaFormularioController {
     private void onGuardar() {
         lblError.setText("");
 
+        if (repository == null) {
+            lblError.setText("No hay repositorio disponible para guardar la empresa.");
+            return;
+        }
+
         try {
             String rut = txtRut.getText();
             String razonSocial = txtRazonSocial.getText();

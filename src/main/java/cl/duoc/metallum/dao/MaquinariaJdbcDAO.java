@@ -17,7 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Implementación JDBC de MaquinariaDAO con reconstrucción polimórfica y sentencias parametrizadas.
+ * Implementación JDBC de MaquinariaDAO con INNER JOIN a empresas_mineras,
+ * reconstrucción polimórfica, manejo seguro de nulos y sentencias parametrizadas.
  */
 public class MaquinariaJdbcDAO implements MaquinariaDAO {
 
@@ -50,12 +51,15 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
 
     @Override
     public MaquinariaMinera buscarPorCodigo(String codigoInterno) throws PersistenciaException {
+        if (codigoInterno == null || codigoInterno.isBlank()) {
+            return null;
+        }
         String sql = SELECT_BASE + "WHERE m.codigo_interno = ?";
 
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, codigoInterno);
+            ps.setString(1, codigoInterno.trim().toUpperCase());
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return mapearMaquinaria(rs);
@@ -69,6 +73,8 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
 
     @Override
     public void insertar(MaquinariaMinera maquinaria) throws PersistenciaException {
+        validarMaquinariaParaPersistencia(maquinaria, false);
+
         String sql =
                 "INSERT INTO maquinarias_mineras (" +
                         "codigo_interno, tipo, marca, modelo, anio_fabricacion, horas_operacion, estado, id_empresa, " +
@@ -78,17 +84,20 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setString(1, maquinaria.getCodigoInterno());
-            ps.setString(2, maquinaria.getTipo());
-            ps.setString(3, maquinaria.getMarca());
-            ps.setString(4, maquinaria.getModelo());
+            ps.setString(1, maquinaria.getCodigoInterno().trim().toUpperCase());
+            ps.setString(2, maquinaria.getTipo().trim());
+            ps.setString(3, maquinaria.getMarca().trim());
+            ps.setString(4, maquinaria.getModelo().trim());
             ps.setInt(5, maquinaria.getAnioFabricacion());
             ps.setDouble(6, maquinaria.getHorasOperacion());
-            ps.setString(7, maquinaria.getEstado());
+            ps.setString(7, maquinaria.getEstado().trim());
             ps.setInt(8, maquinaria.getEmpresa().getId());
 
             asignarParametrosEspecificos(ps, maquinaria, 9);
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se pudo insertar la maquinaria en MySQL.");
+            }
 
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -102,9 +111,11 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
 
     @Override
     public void actualizar(MaquinariaMinera maquinaria) throws PersistenciaException {
+        validarMaquinariaParaPersistencia(maquinaria, true);
+
         String sql =
                 "UPDATE maquinarias_mineras SET " +
-                        "marca = ?, modelo = ?, anio_fabricacion = ?, horas_operacion = ?, estado = ?, id_empresa = ?, " +
+                        "tipo = ?, marca = ?, modelo = ?, anio_fabricacion = ?, horas_operacion = ?, estado = ?, id_empresa = ?, " +
                         "capacidad_toneladas = ?, tipo_traccion = ?, capacidad_balde_m3 = ?, tren_rodaje = ?, " +
                         "diametro_pulgadas = ?, sistema_perforacion = ? " +
                         "WHERE codigo_interno = ?";
@@ -112,16 +123,23 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, maquinaria.getMarca());
-            ps.setString(2, maquinaria.getModelo());
-            ps.setInt(3, maquinaria.getAnioFabricacion());
-            ps.setDouble(4, maquinaria.getHorasOperacion());
-            ps.setString(5, maquinaria.getEstado());
-            ps.setInt(6, maquinaria.getEmpresa().getId());
+            ps.setString(1, maquinaria.getTipo().trim());
+            ps.setString(2, maquinaria.getMarca().trim());
+            ps.setString(3, maquinaria.getModelo().trim());
+            ps.setInt(4, maquinaria.getAnioFabricacion());
+            ps.setDouble(5, maquinaria.getHorasOperacion());
+            ps.setString(6, maquinaria.getEstado().trim());
+            ps.setInt(7, maquinaria.getEmpresa().getId());
 
-            asignarParametrosEspecificos(ps, maquinaria, 7);
-            ps.setString(13, maquinaria.getCodigoInterno());
-            ps.executeUpdate();
+            asignarParametrosEspecificos(ps, maquinaria, 8);
+            ps.setString(14, maquinaria.getCodigoInterno().trim().toUpperCase());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException(
+                        "No se encontró la maquinaria con código " + maquinaria.getCodigoInterno() + " para actualizar."
+                );
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al actualizar la maquinaria en MySQL: " + e.getMessage(), e);
         }
@@ -129,13 +147,21 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
 
     @Override
     public void eliminar(String codigoInterno) throws PersistenciaException {
+        if (codigoInterno == null || codigoInterno.isBlank()) {
+            throw new PersistenciaException("Debe indicar un código interno válido para eliminar.");
+        }
         String sql = "DELETE FROM maquinarias_mineras WHERE codigo_interno = ?";
 
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, codigoInterno);
-            ps.executeUpdate();
+            ps.setString(1, codigoInterno.trim().toUpperCase());
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException(
+                        "No se encontró la maquinaria con código " + codigoInterno + " para eliminar."
+                );
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar la maquinaria en MySQL: " + e.getMessage(), e);
         }
@@ -160,24 +186,52 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
         }
     }
 
+    private void validarMaquinariaParaPersistencia(MaquinariaMinera maquinaria, boolean esActualizacion)
+            throws PersistenciaException {
+        if (maquinaria == null) {
+            throw new PersistenciaException("La maquinaria no puede ser nula.");
+        }
+        if (maquinaria.getCodigoInterno() == null || maquinaria.getCodigoInterno().isBlank()) {
+            throw new PersistenciaException("El código interno de la maquinaria es obligatorio.");
+        }
+        if (maquinaria.getEmpresa() == null || maquinaria.getEmpresa().getId() <= 0) {
+            throw new PersistenciaException("Debe asociar una empresa minera válida con ID mayor a 0.");
+        }
+        if (esActualizacion && maquinaria.getId() < 0) {
+            throw new PersistenciaException("El ID de la maquinaria no puede ser negativo.");
+        }
+    }
+
     private void asignarParametrosEspecificos(PreparedStatement ps, MaquinariaMinera maquinaria, int indiceInicio)
             throws SQLException {
-        ps.setNull(indiceInicio, Types.DOUBLE);
+        ps.setNull(indiceInicio, Types.DECIMAL);
         ps.setNull(indiceInicio + 1, Types.VARCHAR);
-        ps.setNull(indiceInicio + 2, Types.DOUBLE);
+        ps.setNull(indiceInicio + 2, Types.DECIMAL);
         ps.setNull(indiceInicio + 3, Types.VARCHAR);
         ps.setNull(indiceInicio + 4, Types.INTEGER);
         ps.setNull(indiceInicio + 5, Types.VARCHAR);
 
         if (maquinaria instanceof CamionExtraccion camion) {
             ps.setDouble(indiceInicio, camion.getCapacidadToneladas());
-            ps.setString(indiceInicio + 1, camion.getTipoTraccion());
+            if (camion.getTipoTraccion() != null && !camion.getTipoTraccion().isBlank()) {
+                ps.setString(indiceInicio + 1, camion.getTipoTraccion().trim());
+            } else {
+                ps.setNull(indiceInicio + 1, Types.VARCHAR);
+            }
         } else if (maquinaria instanceof ExcavadoraHidraulica excavadora) {
             ps.setDouble(indiceInicio + 2, excavadora.getCapacidadBaldeM3());
-            ps.setString(indiceInicio + 3, excavadora.getTrenRodaje());
+            if (excavadora.getTrenRodaje() != null && !excavadora.getTrenRodaje().isBlank()) {
+                ps.setString(indiceInicio + 3, excavadora.getTrenRodaje().trim());
+            } else {
+                ps.setNull(indiceInicio + 3, Types.VARCHAR);
+            }
         } else if (maquinaria instanceof Perforadora perforadora) {
             ps.setInt(indiceInicio + 4, perforadora.getDiametroPulgadas());
-            ps.setString(indiceInicio + 5, perforadora.getSistemaPerforacion());
+            if (perforadora.getSistemaPerforacion() != null && !perforadora.getSistemaPerforacion().isBlank()) {
+                ps.setString(indiceInicio + 5, perforadora.getSistemaPerforacion().trim());
+            } else {
+                ps.setNull(indiceInicio + 5, Types.VARCHAR);
+            }
         }
     }
 
@@ -199,26 +253,44 @@ public class MaquinariaJdbcDAO implements MaquinariaDAO {
         double horas = rs.getDouble("horas_operacion");
         String estado = rs.getString("estado");
 
-        if (CamionExtraccion.TIPO.equals(tipo)) {
+        String tipoLimpio = tipo == null ? "" : tipo.trim();
+
+        if (CamionExtraccion.TIPO.equalsIgnoreCase(tipoLimpio)) {
+            double capacidadTon = obtenerDoubleNullable(rs, "capacidad_toneladas");
+            String traccion = rs.getString("tipo_traccion");
             return new CamionExtraccion(
                     id, codigo, marca, modelo, anio, horas, estado, empresa,
-                    rs.getDouble("capacidad_toneladas"),
-                    rs.getString("tipo_traccion")
+                    capacidadTon,
+                    traccion
             );
-        } else if (ExcavadoraHidraulica.TIPO.equals(tipo)) {
+        } else if (ExcavadoraHidraulica.TIPO.equalsIgnoreCase(tipoLimpio)) {
+            double capacidadBalde = obtenerDoubleNullable(rs, "capacidad_balde_m3");
+            String tren = rs.getString("tren_rodaje");
             return new ExcavadoraHidraulica(
                     id, codigo, marca, modelo, anio, horas, estado, empresa,
-                    rs.getDouble("capacidad_balde_m3"),
-                    rs.getString("tren_rodaje")
+                    capacidadBalde,
+                    tren
             );
-        } else if (Perforadora.TIPO.equals(tipo)) {
+        } else if (Perforadora.TIPO.equalsIgnoreCase(tipoLimpio)) {
+            int diametro = obtenerIntNullable(rs, "diametro_pulgadas");
+            String sistema = rs.getString("sistema_perforacion");
             return new Perforadora(
                     id, codigo, marca, modelo, anio, horas, estado, empresa,
-                    rs.getInt("diametro_pulgadas"),
-                    rs.getString("sistema_perforacion")
+                    diametro,
+                    sistema
             );
         } else {
             throw new PersistenciaException("Tipo de maquinaria desconocido en base de datos: " + tipo);
         }
+    }
+
+    private double obtenerDoubleNullable(ResultSet rs, String columna) throws SQLException {
+        double valor = rs.getDouble(columna);
+        return rs.wasNull() ? 0.0 : valor;
+    }
+
+    private int obtenerIntNullable(ResultSet rs, String columna) throws SQLException {
+        int valor = rs.getInt(columna);
+        return rs.wasNull() ? 0 : valor;
     }
 }
