@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="Base de datos" />
+    <list default="true" id="dbc6fb15-98b6-4ea1-be83-276d47d62013" name="Changes" comment="Ultimo archivo funcional">
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -212,6 +215,7 @@
     <MESSAGE value="Script SQL" />
     <MESSAGE value="error capa 8 seba" />
     <MESSAGE value="Base de datos" />
-    <option name="LAST_COMMIT_MESSAGE" value="Base de datos" />
+    <MESSAGE value="Ultimo archivo funcional" />
+    <option name="LAST_COMMIT_MESSAGE" value="Ultimo archivo funcional" />
   </component>
 </project>
